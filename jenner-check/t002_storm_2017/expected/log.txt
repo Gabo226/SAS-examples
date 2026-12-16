@@ -1,0 +1,49 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname pg1 ".";
+NOTE: Libref PG1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_adf9099af1f44773b2420765036e7a13
+3
+4
+5          /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+6           Creates storm data for EPG194
+7           WARNING: DO NOT ALTER CODE BELOW THIS LINE
+8           Also need to submit program for CLASS and National Park data
+9          ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+10
+11         options linesize=256;
+NOTE: Option LINESIZE changed to 256.
+12
+13
+14         data PG1.STORM_2017;
+15            attrib Year length=8 format=BEST12. informat=BEST12.;
+16            attrib Basin length=$2 format=$CHAR2. informat=$CHAR2.;
+17            attrib Name length=$8 format=$CHAR8. informat=$CHAR8.;
+18            attrib StartDate length=8 format=DATE9. informat=DATE9.;
+19            attrib EndDate length=8 format=DATE9. informat=DATE9.;
+20            attrib MaxWindMPH length=8 format=BEST12. informat=BEST12.;
+21            attrib MinPressure length=8 format=BEST12. informat=BEST12.;
+22            attrib Location length=$238 format=$CHAR238. informat=$CHAR238.;
+23
+24            infile datalines dsd missover ;
+25            input
+26               Year:BEST32.
+27               Basin:$2.
+28               Name:$8.
+29               StartDate:BEST32.
+30               EndDate:BEST32.
+31               MaxWindMPH:BEST32.
+32               MinPressure:BEST32.
+33               Location:$238.
+34            ;
+35         datalines4;
+90         ;;;;
+91         run;
+
+NOTE: The data set PG1.STORM_2017 has 54 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

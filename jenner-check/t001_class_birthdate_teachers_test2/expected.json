@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T10:19:09.348463Z",
+  "_captured_run_id": "r_5b3ee5d6ecb648bcbf1e4c4bcb390de6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PG1.CLASS_BIRTHDATE has 19 observations and 6 variables.",
+    "NOTE: The data set PG1.CLASS_TEACHERS has 19 observations and 3 variables.",
+    "NOTE: The data set PG1.CLASS_TEST2 has 38 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

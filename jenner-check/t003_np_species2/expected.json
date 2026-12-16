@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-16T10:19:09.412239Z",
+  "_captured_run_id": "r_7168ab36ec25429699b2809d7f6f47dc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SPECIES2 has 25 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

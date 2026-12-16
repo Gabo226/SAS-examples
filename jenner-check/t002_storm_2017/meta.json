@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_storm_2017",
+  "source_file": "_3create_storm.sas",
+  "source_blob_sha": "f8f63c74ca586a6f4c64f53deb554439df44bd7a",
+  "source_commit": "99b3370b8998ed4a0c916a80ba64f61698a3e177",
+  "notes": "STORM_2017 DATA step as written; libname PG1 pointed at the current directory"
+}
