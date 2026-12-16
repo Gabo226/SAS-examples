@@ -1,0 +1,57 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname pg1 ".";
+NOTE: Libref PG1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_7168ab36ec25429699b2809d7f6f47dc
+3
+4
+5          /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+6           Creates NP_Species data for EPG194
+7           WARNING: DO NOT ALTER CODE BELOW THIS LINE
+8          +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+9
+10         options linesize=256;
+NOTE: Option LINESIZE changed to 256.
+11
+12         /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+13          Creates park data for EPG194
+14          WARNING: DO NOT ALTER CODE BELOW THIS LINE
+15         +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+16
+17         data work.species2;
+18            attrib Species_ID length=$9 format=$CHAR9. informat=$CHAR9.;
+19            attrib Category length=$19 format=$CHAR19. informat=$CHAR19.;
+20            attrib Family length=$20 format=$CHAR20. informat=$CHAR20.;
+21            attrib Scientific_Name length=$69 format=$CHAR69. informat=$CHAR69.;
+22            attrib Common_Names length=$218 format=$CHAR218. informat=$CHAR218.;
+23            attrib Record_Status length=$9 format=$CHAR9. informat=$CHAR9.;
+24            attrib Occurrence length=$31 format=$CHAR31. informat=$CHAR31.;
+25            attrib Nativeness length=$10 format=$CHAR10. informat=$CHAR10.;
+26            attrib Abundance length=$10 format=$CHAR10. informat=$CHAR10.;
+27            attrib Seasonality length=$36 format=$CHAR36. informat=$CHAR36.;
+28            attrib Conservation_Status length=$19 format=$CHAR19. informat=$CHAR19.;
+29
+30            infile datalines dsd missover;
+31            input
+32               Species_ID:$9.
+33               Category:$19.
+34               Family:$20.
+35               Scientific_Name:$69.
+36               Common_Names:$218.
+37               Record_Status:$9.
+38               Occurrence:$31.
+39               Nativeness:$10.
+40               Abundance:$10.
+41               Seasonality:$36.
+42               Conservation_Status:$19. ;
+43         datalines4;
+69         ;;;;
+70         run;
+
+NOTE: The data set WORK.SPECIES2 has 25 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

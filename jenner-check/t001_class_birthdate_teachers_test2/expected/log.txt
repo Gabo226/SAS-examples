@@ -1,0 +1,87 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname pg1 ".";
+NOTE: Libref PG1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5b3ee5d6ecb648bcbf1e4c4bcb390de6
+3
+4
+5          /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+6           Creates class and park data for EPG194
+7           WARNING: DO NOT ALTER CODE BELOW THIS LINE
+8          +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+9
+10         options linesize=256;
+NOTE: Option LINESIZE changed to 256.
+11
+12         data PG1.CLASS_BIRTHDATE;
+13            attrib Name length=$8;
+14            attrib Sex length=$1;
+15            attrib Age length=8;
+16            attrib Height length=8;
+17            attrib Weight length=8;
+18            attrib Birthdate length=8;
+19
+20            infile datalines dsd;
+21            input
+22               Name
+23               Sex
+24               Age
+25               Height
+26               Weight
+27               Birthdate
+28            ;
+29         datalines4;
+49         ;;;;
+50         run;
+
+NOTE: The data set PG1.CLASS_BIRTHDATE has 19 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         data PG1.CLASS_TEACHERS;
+53            attrib Name length=$8;
+54            attrib Grade length=8;
+55            attrib Teacher length=$12;
+56
+57            infile datalines dsd;
+58            input
+59               Name
+60               Grade
+61               Teacher
+62            ;
+63         datalines4;
+83         ;;;;
+84         run;
+
+NOTE: The data set PG1.CLASS_TEACHERS has 19 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         data PG1.CLASS_TEST2;
+87            attrib Name length=$7;
+88            attrib Subject length=$7;
+89            attrib TestScore length=8;
+90
+91            infile datalines dsd;
+92            input
+93               Name
+94               Subject
+95               TestScore
+96            ;
+97         datalines4;
+136        ;;;;
+137        run;
+
+NOTE: The data set PG1.CLASS_TEST2 has 38 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

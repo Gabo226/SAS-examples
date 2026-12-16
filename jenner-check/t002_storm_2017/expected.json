@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-16T10:19:09.389261Z",
+  "_captured_run_id": "r_adf9099af1f44773b2420765036e7a13",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PG1.STORM_2017 has 54 observations and 8 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

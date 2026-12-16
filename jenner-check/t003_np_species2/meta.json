@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_np_species2",
+  "source_file": "_2create_natpark.sas",
+  "source_blob_sha": "419e04816391aeb4f5eb7c5219515bb5da88509a",
+  "source_commit": "99b3370b8998ed4a0c916a80ba64f61698a3e177",
+  "notes": "species2 DATA step, datalines trimmed to the first 25 rows"
+}

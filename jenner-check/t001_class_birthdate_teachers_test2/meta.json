@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_class_birthdate_teachers_test2",
+  "source_file": "_1create_class.sas",
+  "source_blob_sha": "29e650ee47ded22b4ddb0f145bcad6e468f20897",
+  "source_commit": "99b3370b8998ed4a0c916a80ba64f61698a3e177",
+  "notes": "first three DATA steps (CLASS_BIRTHDATE, CLASS_TEACHERS, CLASS_TEST2) as written; libname PG1 pointed at the current directory"
+}
